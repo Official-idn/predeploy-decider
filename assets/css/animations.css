@@ -1,0 +1,48 @@
+/* =================================
+   HOVER & ANIMATION EFFECTS
+   ================================= */
+
+/* Button Glow Effect */
+.btn-primary:hover {
+    filter: brightness(1.2);
+    box-shadow: 0 0 15px var(--glow-green);
+}
+
+.btn-secondary:hover {
+    background-color: var(--accent-green);
+    color: var(--dark-primary);
+    box-shadow: 0 0 15px var(--glow-green);
+}
+
+/* Card Hover Effect */
+.feature-card:hover, .pricing-card:hover, .team-member-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Auth Container Glow */
+.auth-container {
+    box-shadow: 0 0 40px var(--glow-blue);
+}
+
+/* Keyframe Animations for GSAP */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* (Optional) Particle background container */
+#hero-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}

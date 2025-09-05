@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO & Meta Tags -->
+    <title>Login & Daftar - Crypto Decider</title>
+    <meta name="description" content="Masuk ke akun Crypto Decider Anda atau daftar untuk mendapatkan akses ke analisis crypto eksklusif.">
+    <meta name="keywords" content="crypto, login, daftar, akun, crypto decider">
+
+    <!-- Google Fonts (Poppins & Roboto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (untuk ikon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <main class="auth-page">
+        <div class="auth-container">
+            <div class="auth-tabs">
+                <button class="tab-link active" data-tab="login">Login</button>
+                <button class="tab-link" data-tab="register">Daftar</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login" class="auth-form active">
+                <h2>Selamat Datang Kembali</h2>
+                <div class="input-group">
+                    <input type="email" id="login-email" required>
+                    <label for="login-email">Email</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="login-password" required>
+                    <label for="login-password">Password</label>
+                </div>
+                <a href="#" class="forgot-password">Lupa Password?</a>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register" class="auth-form">
+                <h2>Buat Akun Baru</h2>
+                <div class="input-group">
+                    <input type="text" id="register-name" required>
+                    <label for="register-name">Nama Lengkap</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="register-email" required>
+                    <label for="register-email">Email</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="register-password" required>
+                    <label for="register-password">Password</label>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Daftar Akun</button>
+            </form>
+            <p class="auth-home-link"><a href="index.html">Kembali ke Home</a></p>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth-handler.js"></script>
+</body>
+</html>

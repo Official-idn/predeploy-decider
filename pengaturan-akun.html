@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow"> <!-- Penting untuk halaman privat -->
+
+    <!-- SEO & Meta Tags -->
+    <title>Pengaturan Akun - Crypto Decider</title>
+    <meta name="description" content="Pengaturan akun pribadi untuk mengelola profil dan langganan.">
+    <meta name="keywords" content="crypto, pengaturan akun, profil, langganan">
+
+    <!-- Google Fonts (Poppins & Roboto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (untuk ikon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+</head>
+<body class="dashboard-body">
+
+    <!-- ======================= SIDEBAR NAVIGASI ======================= -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.png" alt="Crypto Decider Logo">
+            </a>
+        </div>
+        <div class="user-profile">
+            <!-- Ganti dengan gambar profil default/pengguna -->
+            <img src="https://via.placeholder.com/50" alt="User Avatar" class="avatar">
+            <div class="user-info">
+                <span class="user-name">Danu Ferdianto</span>
+                <span class="user-status">Online</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="technical-outlook-blog/premium/index.html"><i class="fas fa-chart-pie"></i> Technical Outlook</a></li>
+                <li><a href="market-news-blog/premium/index.html"><i class="fas fa-newspaper"></i> Market News</a></li>
+                <li class="active"><a href="pengaturan-akun.html"><i class="fas fa-cog"></i> Pengaturan Akun</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="index.html" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </aside>
+
+    <!-- ======================= KONTEN UTAMA PENGATURAN AKUN ======================= -->
+    <main class="dashboard-content">
+        <!-- Header Konten -->
+        <header class="dashboard-header">
+            <h1>Pengaturan Akun</h1>
+        </header>
+
+        <!-- Grid Pengaturan -->
+        <section class="settings-grid">
+            <!-- Kartu 1: Profil Pengguna -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h3><i class="fas fa-user-edit"></i> Edit Profil</h3>
+                </div>
+                <div class="widget-body">
+                    <form class="settings-form">
+                        <div class="input-group">
+                            <input type="text" id="user-name" value="Danu Ferdianto" required>
+                            <label for="user-name">Nama Lengkap</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="user-email" value="danu.ferdianto@example.com" required>
+                            <label for="user-email">Alamat Email</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Kartu 2: Ubah Password -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h3><i class="fas fa-key"></i> Ubah Password</h3>
+                </div>
+                <div class="widget-body">
+                    <form class="settings-form">
+                        <div class="input-group">
+                            <input type="password" id="current-password" required>
+                            <label for="current-password">Password Saat Ini</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="new-password" required>
+                            <label for="new-password">Password Baru</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="confirm-password" required>
+                            <label for="confirm-password">Konfirmasi Password Baru</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Ubah Password</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Kartu 3: Manajemen Langganan -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h3><i class="fas fa-credit-card"></i> Langganan Anda</h3>
+                </div>
+                <div class="widget-body">
+                    <div class="subscription-info">
+                        <p>Paket Anda saat ini:</p>
+                        <p class="current-plan">PREMIUM</p>
+                        <p>Akan diperpanjang pada: <strong>25 Desember 2025</strong></p>
+                    </div>
+                    <div class="subscription-actions">
+                        <a href="layanan.html" class="btn btn-secondary">Ubah Paket</a>
+                        <button class="btn-danger">Batalkan Langganan</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

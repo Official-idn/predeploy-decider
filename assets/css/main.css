@@ -1,0 +1,922 @@
+/* =================================
+   1. GLOBAL SETUP & CSS VARIABLES
+   ================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap');
+
+:root {
+    --dark-primary: #0D0D0D;
+    --dark-secondary: #1A1A1A;
+    --text-primary: #EAEAEA;
+    --text-secondary: #A9A9A9;
+    --accent-green: #08D9D6; /* <-- WARNA BARU (Biru Tosca Terang) */
+    --accent-blue: #00BFFF;
+    --glow-green: rgba(8, 217, 214, 0.3); /* <-- EFEK GLOW BARU */
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--dark-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+}
+
+/* =================================
+   2. UTILITY & REUSABLE CLASSES
+   ================================= */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: 6rem 0;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.section-subtitle {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 3rem auto;
+    color: var(--text-secondary);
+}
+
+.page-hero {
+    padding: 8rem 0 4rem 0;
+    text-align: center;
+    background: linear-gradient(180deg, var(--dark-secondary) 0%, var(--dark-primary) 100%);
+}
+
+.page-hero h1 {
+    font-size: 3rem;
+}
+
+.btn {
+    padding: 0.8rem 1.8rem;
+    border-radius: 5px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--accent-green);
+    color: var(--dark-primary);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--accent-green);
+    border: 1px solid var(--accent-green);
+}
+
+.highlight {
+    color: var(--accent-green);
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* =================================
+   3. HEADER & NAVIGATION
+   ================================= */
+#main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: transparent; /* Ensure initial state is transparent */
+    transition: background-color 0.4s ease, backdrop-filter 0.4s ease, -webkit-backdrop-filter 0.4s ease;
+}
+
+#main-header.scrolled {
+    background-color: rgba(13, 13, 13, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); /* Safari support */
+    -moz-backdrop-filter: blur(10px); /* Firefox support (if available) */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Fallback for browsers that don't support backdrop-filter */
+@supports not (backdrop-filter: blur(10px)) {
+    #main-header.scrolled {
+        background-color: rgba(13, 13, 13, 0.95); /* More opaque fallback */
+    }
+}
+
+#main-header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.logo img {
+    height: 40px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-link {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-green);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.hamburger {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* =================================
+   4. HERO SECTION
+   ================================= */
+#hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+#hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+#hero p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 2rem auto;
+    color: var(--text-secondary);
+}
+
+/* =================================
+   5. FEATURES SECTION
+   ================================= */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    background-color: var(--dark-secondary);
+    padding: 2.5rem;
+    text-align: center;
+    border-radius: 10px;
+    border: 1px solid #222;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card i {
+    font-size: 3rem;
+    color: var(--accent-green);
+    margin-bottom: 1.5rem;
+}
+
+.feature-card h3 {
+    margin-bottom: 1rem;
+}
+
+/* =================================
+    6. ABOUT PAGE (tentang-kami.html)
+    ================================= */
+.mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.mission-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.mission-text h2 {
+    margin-bottom: 1.5rem;
+    font-size: 2.2rem;
+}
+
+.mission-text p {
+    margin-bottom: 1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.team-member-card {
+    background-color: var(--dark-secondary);
+    padding: 2rem;
+    text-align: center;
+    border-radius: 10px;
+    border: 1px solid #222;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-member-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px var(--glow-green);
+}
+
+.team-member-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+    border: 3px solid var(--accent-green);
+    object-fit: cover;
+}
+
+.team-member-card h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.team-member-card .role {
+    color: var(--accent-green);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.team-member-card p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* =================================
+    7. PRICING & FAQ (layanan.html)
+    ================================= */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    align-items: stretch;
+}
+
+.pricing-card {
+    background-color: var(--dark-secondary);
+    border: 1px solid #222;
+    border-radius: 10px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-card.popular {
+    border-top: 4px solid var(--accent-green); /* Ini akan menjadi biru tosca sekarang */
+    position: relative;
+}
+
+.popular-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--accent-green); /* Ini akan menjadi biru tosca sekarang */
+    color: var(--dark-primary);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 1rem 0;
+    color: var(--accent-green); /* Ini akan menjadi biru tosca sekarang */
+}
+
+.price span {
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+.features-list {
+    list-style: none;
+    margin-top: 1.5rem;
+    flex-grow: 1;
+}
+
+.features-list li {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.features-list li i {
+    color: var(--accent-green); /* Ini akan menjadi biru tosca sekarang */
+    margin-right: 0.8rem;
+    width: 20px;
+}
+
+.faq-item {
+    background-color: var(--dark-secondary);
+    margin-bottom: 1rem;
+    border-radius: 5px;
+    border: 1px solid #222;
+}
+
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    padding: 1.5rem;
+    font-size: 1.1rem;
+    font-family: var(--font-heading);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    text-align: left;
+}
+
+.faq-question i {
+    transition: transform 0.3s ease;
+}
+
+.faq-item.active .faq-question i {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+}
+
+.faq-answer p {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* =================================
+    8. AUTH PAGE (auth.html)
+    ================================= */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.auth-container {
+    background-color: var(--dark-secondary);
+    padding: 3rem;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 450px;
+    border: 1px solid #222;
+}
+
+.auth-tabs {
+    display: flex;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #333;
+}
+
+.tab-link {
+    flex: 1;
+    padding: 1rem;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-link.active {
+    color: var(--accent-blue);
+    border-bottom-color: var(--accent-blue);
+}
+
+.auth-form {
+    display: none;
+}
+
+.auth-form.active {
+    display: block;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 2.5rem;
+}
+
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 10px 0;
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--text-secondary);
+    color: var(--text-primary);
+    font-size: 1rem;
+    outline: none;
+    font-family: var(--font-body);
+}
+
+.input-group label {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    color: var(--text-secondary);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus + label,
+.input-group input:valid + label,
+.input-group input:-webkit-autofill + label, /* <-- BARIS TAMBAHAN */
+.input-group textarea:focus + label,
+.input-group textarea:valid + label {
+    top: -15px;
+    font-size: 0.8rem;
+    color: var(--accent-blue);
+}
+
+.input-group input:focus, .input-group textarea:focus {
+    border-bottom-color: var(--accent-blue);
+}
+
+.forgot-password {
+    display: block;
+    text-align: right;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+}
+
+.auth-home-link {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* =================================
+    9. FOOTER
+    ================================= */
+#main-footer {
+    background-color: var(--dark-secondary);
+    padding: 4rem 0 2rem 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.footer-column h4 {
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.footer-column p, .footer-column li {
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column a {
+    color: var(--text-secondary);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid #333;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+/* =================================
+    10. DASHBOARD AREA (PRIVATE)
+    ================================= */
+
+/* --- Layout Utama --- */
+.dashboard-body {
+    display: grid;
+    grid-template-columns: 250px 1fr; /* Sidebar 250px, sisa untuk konten */
+    height: 100vh;
+    overflow: hidden; /* Mencegah scroll di level body */
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    background-color: var(--dark-secondary);
+    border-right: 1px solid #2a2a2a;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 0;
+}
+
+.sidebar-header {
+    padding: 0 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 1rem;
+    border: 2px solid var(--accent-green);
+}
+
+.user-name {
+    font-weight: 600;
+    display: block;
+}
+
+.user-status {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    position: relative;
+    padding-left: 12px;
+}
+
+.user-status::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-green);
+    border-radius: 50%;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.sidebar-nav a:hover {
+    background-color: rgba(8, 217, 214, 0.05); /* Glow Tosca */
+    color: var(--text-primary);
+}
+
+.sidebar-nav li.active a {
+    color: var(--accent-green);
+    background-color: rgba(8, 217, 214, 0.1);
+    border-left-color: var(--accent-green);
+}
+
+.sidebar-footer {
+    margin-top: auto; /* Mendorong logout ke bawah */
+    padding: 0 1.5rem;
+}
+
+.logout-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 1rem;
+    border-radius: 5px;
+    color: var(--text-secondary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: #ff4d4d20;
+    color: #ff4d4d;
+}
+
+/* --- Konten Utama Dashboard --- */
+.dashboard-content {
+    padding: 2rem 3rem;
+    overflow-y: auto; /* Konten bisa di-scroll */
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.subscription-status .badge {
+    background-color: var(--accent-green);
+    color: var(--dark-primary);
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-right: 1rem;
+}
+
+.subscription-status span {
+    color: var(--text-secondary);
+}
+
+/* --- Grid Widget --- */
+.widgets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+}
+
+.widget {
+    background-color: var(--dark-secondary);
+    border-radius: 10px;
+    border: 1px solid #2a2a2a;
+    transition: box-shadow 0.3s ease;
+}
+
+.widget:hover {
+    box-shadow: 0 0 20px var(--glow-green);
+}
+
+.widget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.widget-header h3 {
+    font-size: 1.2rem;
+}
+
+.widget-link {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.widget-body {
+    padding: 1.5rem;
+}
+
+.content-list {
+    list-style: none;
+}
+
+.content-list li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.content-list li:last-child {
+    border-bottom: none;
+}
+
+.content-list a {
+    color: var(--text-primary);
+}
+
+.content-list span {
+    float: right;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.widget.vip-only {
+    border-color: var(--accent-blue);
+}
+
+.widget.vip-only .widget-header h3 {
+    color: var(--accent-blue);
+}
+/* =================================
+    11. CONTACT PAGE LAYOUT
+    ================================= */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; /* Kolom kiri lebih kecil dari kanan */
+    gap: 3rem;
+    align-items: flex-start;
+}
+
+.contact-info .info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.contact-info .info-item i {
+    font-size: 1.5rem;
+    color: var(--accent-green); /* Akan menjadi biru tosca */
+    margin-top: 5px;
+}
+
+.contact-info .info-item h4 {
+    margin-bottom: 0.3rem;
+}
+
+.contact-info .info-item p {
+    color: var(--text-secondary);
+}
+
+/* =================================
+    12. PENGATURAN AKUN (PRIVATE)
+    ================================= */
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 992px) {
+    .settings-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    /* Membuat kartu langganan mengambil lebar penuh di layar besar */
+    .settings-grid .widget:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+.settings-form .input-group {
+    margin-bottom: 2.5rem;
+}
+
+.settings-form button {
+    width: 100%;
+}
+
+.subscription-info {
+    margin-bottom: 2rem;
+}
+
+.subscription-info p {
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.subscription-info .current-plan {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent-green);
+    margin-bottom: 1rem;
+}
+
+.subscription-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-danger {
+    padding: 0.8rem 1.8rem;
+    border-radius: 5px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid #ff4d4d;
+    background-color: transparent;
+    color: #ff4d4d;
+}
+
+.btn-danger:hover {
+    background-color: #ff4d4d;
+    color: var(--text-primary);
+}
+
+/* =================================
+   15. ACCESSIBILITY - SKIP LINK
+   ================================= */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: var(--accent-green);
+    color: var(--dark-primary);
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    z-index: 9999;
+    transition: top 0.3s ease;
+}
+
+.skip-link:focus {
+    top: 6px;
+}
+
+/* =================================
+   13. AUTOFILL STYLING FIX
+   ================================= */
+
+/* Target input fields yang diisi otomatis oleh browser */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-text-fill-color: var(--text-primary) !important; /* Mengganti warna teks menjadi putih */
+    background-color: transparent !important; /* Hapus background default */
+    box-shadow: 0 0 0 1000px var(--dark-secondary) inset !important; /* Trik untuk mengganti background autofill */
+    transition: background-color 5000s ease-in-out 0s; /* Mencegah perubahan warna */
+    font-family: var(--font-body);
+}
+
+/* =================================
+   14. GLOBAL FORM SPACING FIX
+   ================================= */
+
+/*
+   Memberi margin-top pada grup input PERTAMA di dalam setiap form
+   untuk menciptakan ruang antara judul dan field pertama.
+   Ini melengkapi perbaikan autofill sebelumnya dan memastikan konsistensi di seluruh form.
+*/
+.contact-form-container .input-group:first-of-type,
+.auth-form .input-group:first-of-type,
+.settings-form .input-group:first-of-type {
+    margin-top: 3rem;
+}
+
+/*
+   (Opsional tapi direkomendasikan)
+   Menghapus margin-bottom pada judul form agar jarak dikontrol oleh form itu sendiri.
+   Ini mencegah penumpukan margin dan bekerja baik dengan grid layout seperti contact-grid.
+*/
+.contact-form-container h3,
+.auth-form h2,
+.settings-form h2 {
+    margin-bottom: 0;
+}

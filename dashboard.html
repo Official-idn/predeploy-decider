@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow"> <!-- Penting untuk halaman privat -->
+
+    <!-- SEO & Meta Tags -->
+    <title>Dashboard - Crypto Decider</title>
+    <meta name="description" content="Dashboard pribadi untuk akses analisis teknikal dan outlook pasar crypto.">
+    <meta name="keywords" content="crypto, dashboard, analisis teknikal, outlook pasar">
+
+    <!-- Google Fonts (Poppins & Roboto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (untuk ikon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+</head>
+<body class="dashboard-body">
+
+    <!-- ======================= SIDEBAR NAVIGASI ======================= -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.png" alt="Crypto Decider Logo">
+            </a>
+        </div>
+        <div class="user-profile">
+            <!-- Ganti dengan gambar profil default/pengguna -->
+            <img src="https://via.placeholder.com/50" alt="User Avatar" class="avatar">
+            <div class="user-info">
+                <span class="user-name">Danu Ferdianto</span>
+                <span class="user-status">Online</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="active"><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="technical-outlook-blog/premium/index.html"><i class="fas fa-chart-pie"></i> Technical Outlook</a></li>
+                <li><a href="market-news-blog/premium/index.html"><i class="fas fa-newspaper"></i> Market News</a></li>
+                <li><a href="pengaturan-akun.html"><i class="fas fa-cog"></i> Pengaturan Akun</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="index.html" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </aside>
+
+    <!-- ======================= KONTEN UTAMA DASHBOARD ======================= -->
+    <main class="dashboard-content">
+        <!-- Header Konten -->
+        <header class="dashboard-header">
+            <h1>Selamat Datang Kembali, Danu!</h1>
+            <div class="subscription-status">
+                <span class="badge premium">PREMIUM MEMBER</span>
+                <span>Akses aktif hingga: 25 Desember 2025</span>
+            </div>
+        </header>
+
+        <!-- Grid Widget -->
+        <section class="widgets-grid">
+            <!-- Widget 1: Outlook Terbaru -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h3><i class="fas fa-chart-pie"></i> Technical Outlook Terbaru</h3>
+                    <a href="#" class="widget-link">Lihat Semua</a>
+                </div>
+                <div class="widget-body">
+                    <ul class="content-list">
+                        <li><a href="#">Analisis BTC: Potensi Breakout ke $80,000</a> <span>- 1 jam lalu</span></li>
+                        <li><a href="#">ETH/USD: Konfirmasi Pola Bullish Flag</a> <span>- 5 jam lalu</span></li>
+                        <li><a href="#">Altcoin Watch: SOL Menuju Resistance Kunci</a> <span>- 1 hari lalu</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Widget 2: Berita Pasar Terkini -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h3><i class="fas fa-newspaper"></i> Market News Terkini</h3>
+                    <a href="#" class="widget-link">Lihat Semua</a>
+                </div>
+                <div class="widget-body">
+                    <ul class="content-list">
+                        <li><a href="#">The Fed Tahan Suku Bunga, Pasar Crypto Merespon Positif</a> <span>- 2 jam lalu</span></li>
+                        <li><a href="#">Update Regulasi: SEC Memberi Sinyal Baru</a> <span>- 8 jam lalu</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Widget 3 (Khusus VIP) -->
+            <div class="widget vip-only">
+                 <div class="widget-header">
+                    <h3><i class="fas fa-star"></i> Jadwal Eksklusif VIP</h3>
+                </div>
+                <div class="widget-body">
+                    <p>Sesi Q&A bulanan berikutnya akan diadakan pada: <strong>30 September 2025, 19:00 WIB</strong>.</p>
+                    <a href="#" class="btn btn-secondary" style="margin-top:1rem;">Dapatkan Link Zoom</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
